@@ -57,6 +57,42 @@ COUNCIL_MODELS = [
 CHAIRMAN_MODEL = "google/gemini-3-pro-preview"
 ```
 
+### 4. Use Local CLIs Instead of OpenRouter (Optional)
+
+Instead of OpenRouter, you can run the council against vendor CLIs installed
+locally on your machine (Claude Code, Gemini CLI, Codex, Antigravity). Each
+"model" is then a subprocess that uses its own auth/billing — no OpenRouter
+account required.
+
+Switch backends with an env var:
+
+```bash
+LLM_BACKEND=local_cli ./start.sh
+```
+
+Or set `LLM_BACKEND=local_cli` in `.env`. The default is `openrouter`.
+
+When `LLM_BACKEND=local_cli`, the council/chairman identifiers must match
+entries in `LOCAL_CLI_COMMANDS` (in `backend/config.py`). Defaults:
+
+```python
+COUNCIL_MODELS  = ["claude", "gemini", "codex", "antigravity"]
+CHAIRMAN_MODEL  = "claude"
+TITLE_MODEL     = "claude"
+```
+
+Each entry in `LOCAL_CLI_COMMANDS` describes how to invoke a CLI (`argv`),
+whether to pipe the prompt via stdin or pass it as a positional arg
+(`stdin`), and how to parse stdout (`parser`: `plain`, `claude_json`, or
+`codex_jsonl`). The shipped defaults assume each binary is on your `PATH`
+(`claude`, `gemini`, `codex`, `agy`); edit the table if your install uses
+different flags.
+
+Tradeoffs vs. OpenRouter: noticeably slower (each call spawns a process),
+no GPT models (no first-party CLI), and each CLI uses its own login/billing.
+In exchange, you pay nothing extra and your prompts never leave the local
+vendor pipes.
+
 ## Running the Application
 
 **Option 1: Use the start script**
