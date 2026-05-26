@@ -18,7 +18,7 @@ OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions"
 # - openrouter: OpenRouter model slugs (e.g. "openai/gpt-5.1")
 # - local_cli:  keys of LOCAL_CLI_COMMANDS below (e.g. "claude")
 if BACKEND == "local_cli":
-    COUNCIL_MODELS = ["claude", "gemini", "codex", "antigravity"]
+    COUNCIL_MODELS = ["claude", "codex", "antigravity"] # "gemini",
     CHAIRMAN_MODEL = "claude"
     TITLE_MODEL = "claude"
 else:
